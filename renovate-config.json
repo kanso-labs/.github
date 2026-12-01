@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "dependencyDashboard": false,
-  "description": "Renovate settings shared across kanso-labs, extended as local>kanso-labs/.github:renovate-config by the runner's config.js and by every repository that ships a config of its own. It is listed after config:recommended so these values win, and it deliberately extends nothing itself: a preset that pulled in config:recommended would reinstate it for a consumer that had chosen otherwise. Everything here was previously restated in each repository, byte for byte; a setting only some repositories want does not belong here, because a consumer cannot opt out of a preset it extends except by restating the opposite. dependencyDashboard is off because nothing in this organization holds an update back, so every pending update is already an open pull request and the dashboard would do nothing but restate them.",
+  "description": "Renovate settings shared across kanso-labs, extended as local>kanso-labs/.github:renovate-config by the runner's config.js and by every repository that ships a config of its own. It is listed after config:recommended so these values win, and it deliberately extends nothing itself: a preset that pulled in config:recommended would reinstate it for a consumer that had chosen otherwise. Everything here was previously restated in each repository, byte for byte; a setting only some repositories want does not belong here, because a consumer cannot opt out of a preset it extends except by restating the opposite. dependencyDashboard is off because nothing in this organization waits for approval, so every pending update is already an open pull request and the dashboard would do nothing but restate them. A version held back by allowedVersions, as the Kanso holds at the end of packageRules do, is filtered out before it becomes an update at all, so the dashboard would not show it either. The Kanso holds are also the one deliberate exception to the rule above: they name the repositories they apply to, so no other consumer has anything to opt out of.",
   "mise": {
     "enabled": true
   },
@@ -61,6 +61,23 @@
       "automerge": true,
       "description": "Minors, patches and lock file maintenance automerge. Lock file maintenance is an update type of its own, which a rule for minors and patches does not reach, so it is named here rather than left to each repository's lockFileMaintenance block: until it was, the repositories that never restated automerge there left its pull request waiting for a person every day. A repository that needs a human on a particular package states a narrower rule in its own config, which lands after this one and therefore wins — actions does exactly that for rhysd/actionlint.",
       "matchUpdateTypes": ["lockFileMaintenance", "minor", "patch"]
+    },
+    {
+      "allowedVersions": "<0.53.0",
+      "description": "Holds @kanso-labs/kanso-ui below 0.53.0 in the products that use it, until each one adopts Kanso. 0.53.0 (kanso-labs/kanso-ui#2386) moves the library to Kanso, the organization's own design language, which changes every colour, type and shadow role, so each product needs a deliberate adoption pull request of its own, reviewed by the owner, rather than a dependency bump. Without this rule nobody would see it first: kanso-ui's release pull request merges itself on its 12:15 UTC schedule, the automerge rule above takes the minor, kansolabs.org deploys main on every push, and Daily's own release pull request merges and deploys production on the same schedule. Every 0.52.x release still flows. It lives here rather than in each repository because it scopes itself with matchRepositories, so no other repository is affected, and because kanso-labs/brand takes no commit without the owner's approval; the runner does not manage brand yet, and listing it means the hold is in place the day it does. Lift it per repository: remove a repository from matchRepositories when its Kanso adoption pull request lands, since a repository left listed is offered nothing past 0.52.x, and remove this rule when the list is empty.",
+      "matchPackageNames": ["@kanso-labs/kanso-ui"],
+      "matchRepositories": [
+        "kanso-labs/brand",
+        "kanso-labs/daily",
+        "kanso-labs/home-assistant-applications",
+        "kanso-labs/kanso-labs.github.io"
+      ]
+    },
+    {
+      "allowedVersions": "<0.18.0",
+      "description": "Holds @kanso-labs/react-native-kanso-ui below 0.18.0 in react-native-daily, until it adopts Kanso. 0.18.0 (kanso-labs/react-native-kanso-ui#919) moves the library to Kanso, the organization's own design language, which changes every colour, type and shadow role, so the app needs a deliberate adoption pull request of its own, reviewed by the owner, rather than a dependency bump; without this rule the automerge rule above would take the minor with nobody looking. Every 0.17.x release still flows. It lives here, scoped with matchRepositories, so that it sits beside the kanso-ui hold and the two are lifted the same way. Lift it per repository: remove a repository from matchRepositories when its Kanso adoption pull request lands, since a repository left listed is offered nothing past 0.17.x, and remove this rule when the list is empty.",
+      "matchPackageNames": ["@kanso-labs/react-native-kanso-ui"],
+      "matchRepositories": ["kanso-labs/react-native-daily"]
     }
   ],
   "prConcurrentLimit": 0,
