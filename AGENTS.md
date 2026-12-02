@@ -42,6 +42,14 @@ there within minutes too, and a file that does not open with a `#` heading fails
 the site's build. README.md's "kansolabs.org renders four of these files" says
 how it fits together.
 
+**The profile's logo is a copy of kanso-labs/brand's.**
+`profile/kanso-labs-horizontal.svg` and its `-reversed` twin are the brand's
+`logo/svg/` masters, copied unmodified, and `profile/README.md` loads them from
+raw.githubusercontent.com so the page depends on no brand site's paths. When the
+brand changes, copy its new files over them rather than editing them. The
+organization's avatar and the repositories' social previews are the brand's
+too, but they are uploaded in GitHub's settings, not kept here.
+
 **`PROJECTS.md` has a second copy that is not a file.** The Default Project
 Template, in the organization's GitHub Projects, implements it: its fields,
 views and workflows are the ones the file lists, and every new project is
