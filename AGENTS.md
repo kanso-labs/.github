@@ -42,11 +42,12 @@ there within minutes too, and a file that does not open with a `#` heading fails
 the site's build. README.md's "kansolabs.org renders four of these files" says
 how it fits together.
 
-**The profile's logo is a copy of kanso-labs/brand's.**
+**The profile's logo is a copy of the brand files in kanso-labs/design.**
 `profile/kanso-labs-horizontal.svg` and its `-reversed` twin are the brand's
-`logo/svg/` masters, copied unmodified, and `profile/README.md` loads them from
-raw.githubusercontent.com so the page depends on no brand site's paths. When the
-brand changes, copy its new files over them rather than editing them. The
+`logo/svg/` masters, which kanso-labs/design builds from its `brand/` folder into
+`public/brand/logo/svg/`, copied unmodified, and `profile/README.md` loads them
+from raw.githubusercontent.com so the page depends on no brand site's paths.
+When the brand changes, copy its new files over them rather than editing them. The
 organization's avatar and the repositories' social previews are the brand's
 too, but they are uploaded in GitHub's settings, not kept here.
 
