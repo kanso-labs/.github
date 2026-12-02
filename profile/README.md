@@ -37,6 +37,8 @@ these with a way into it.
 component in Storybook, published from the latest release.
 **[brand.kansolabs.org](https://brand.kansolabs.org/)** holds the logo, its
 icons and social images, and the guidelines for using them.
+**[design.kansolabs.org](https://design.kansolabs.org/)** documents Kanso, the
+design language: its principles, foundations, tokens, components and patterns.
 
 ## What is planned
 
