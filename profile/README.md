@@ -1,26 +1,28 @@
-<a href="https://brand.kansolabs.org/">
+<a href="https://kansolabs.org/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://brand.kansolabs.org/logo/svg/kanso-horizontal-reversed.svg">
-    <img alt="Kanso Labs" src="https://brand.kansolabs.org/logo/svg/kanso-horizontal.svg" width="280">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanso-labs/.github/main/profile/kanso-labs-horizontal-reversed.svg">
+    <img alt="Kanso Labs" src="https://raw.githubusercontent.com/kanso-labs/.github/main/profile/kanso-labs-horizontal.svg" width="280">
   </picture>
 </a>
 
 # Kanso Labs
 
-Design tokens, component libraries built on them for React and React Native,
-Home Assistant applications and integrations, and the shared CI that releases
-all of it.
+[Kanso](https://design.kansolabs.org/), the design system, and the component
+libraries that draw it in React and React Native; Home Assistant applications
+and integrations; and the shared CI that releases all of it.
 
 _Kanso_ (簡素) is the Japanese principle of simplicity through elimination —
 not what can be added, but what can be taken away. It is the working standard
-here rather than a name: one canonical copy of anything shared, no dependency
-left on a range, and a reason written down beside every decision that looked
-obvious at the time.
+here: one canonical copy of anything shared, no dependency left on a range, and
+a reason written down beside every decision that looked obvious at the time. It
+also names [Kanso](https://design.kansolabs.org/), the design system every
+project here is built on.
 
 ## What is here
 
 | Repository                                                                                       | What it is                                                                                       |
 | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| [design](https://github.com/kanso-labs/design)                                                   | Kanso, the design system: its principles, foundations, tokens, components and patterns, published at design.kansolabs.org. |
 | [kanso-ui](https://github.com/kanso-labs/kanso-ui)                                               | A React component library on React Aria Components, styled with StyleX. Every token carries a default, light and dark, so a component renders correctly the moment it is imported. |
 | [react-native-kanso-ui](https://github.com/kanso-labs/react-native-kanso-ui)                     | Kanso UI's Material Design components for React Native, on the same design tokens and theming as kanso-ui, so one theme object serves a web app and a native app alike. |
 | [unplugin-style-dictionary](https://github.com/kanso-labs/unplugin-style-dictionary)             | Compiles Style Dictionary design tokens ahead of your bundler. One implementation targets Vite, Rolldown, Rollup, Rspack and Webpack, with watching and HMR under Vite. |
@@ -38,14 +40,14 @@ component in Storybook, published from the latest release.
 **[brand.kansolabs.org](https://brand.kansolabs.org/)** holds the logo, its
 icons and social images, and the guidelines for using them.
 **[design.kansolabs.org](https://design.kansolabs.org/)** documents Kanso, the
-design language: its principles, foundations, tokens, components and patterns.
+design system: its principles, foundations, tokens, components and patterns.
 
 ## What is planned
 
 Each repository's work is planned in a public project, one issue per pull
 request, in the order it lands:
 [Kanso UI](https://github.com/orgs/kanso-labs/projects/1), which also tracks
-react-native-kanso-ui;
+Kanso UI for React Native;
 [Unplugin Style Dictionary](https://github.com/orgs/kanso-labs/projects/3);
 [Home Assistant Applications](https://github.com/orgs/kanso-labs/projects/5);
 and [Robot Vacuum Map](https://github.com/orgs/kanso-labs/projects/7).
