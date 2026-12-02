@@ -37,10 +37,10 @@ project here is built on.
 these with a way into it.
 **[kanso-ui.kansolabs.org](https://kanso-ui.kansolabs.org/)** documents every
 component in Storybook, published from the latest release.
-**[brand.kansolabs.org](https://brand.kansolabs.org/)** holds the logo, its
-icons and social images, and the guidelines for using them.
 **[design.kansolabs.org](https://design.kansolabs.org/)** documents Kanso, the
 design system: its principles, foundations, tokens, components and patterns.
+**[design.kansolabs.org/brand](https://design.kansolabs.org/brand)** holds the
+logo, its icons and social images, and the guidelines for using them.
 
 ## What is planned
 
