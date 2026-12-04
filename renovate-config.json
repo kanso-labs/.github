@@ -63,6 +63,12 @@
       "matchUpdateTypes": ["lockFileMaintenance", "minor", "patch"]
     },
     {
+      "automerge": false,
+      "description": "Minors and majors of @kanso-labs/kanso-ui-core wait for a person. The core is at 0.x, where a minor can break, and 0.7.0 (kanso-labs/kanso-ui-core#167) does: defineProductTheme now throws ProductThemeError for palettes it accepted before. The libraries that re-export defineProductTheme would otherwise take such a minor as a deps bump through the automerge rule above and ship the break in a patch release with no BREAKING CHANGE note, so each takes it in a feat! pull request of its own instead; a repository that uses the core directly needs its own pull request when a minor breaks it, too. Renovate still opens the pull requests, and patches still automerge. It follows the automerge rule above so that it wins, and a repository's own rules still land after it. Remove it, or narrow it to majors, once the core reaches 1.0.0.",
+      "matchPackageNames": ["@kanso-labs/kanso-ui-core"],
+      "matchUpdateTypes": ["major", "minor"]
+    },
+    {
       "allowedVersions": "<0.53.0",
       "description": "Holds @kanso-labs/kanso-ui below 0.53.0 in the products that use it, until each one adopts Kanso. 0.53.0 (kanso-labs/kanso-ui#2386) moves the library to Kanso, the organization's own design language, which changes every colour, type and shadow role, so each product needs a deliberate adoption pull request of its own, reviewed by the owner, rather than a dependency bump. Without this rule nobody would see it first: kanso-ui's release pull request merges itself on its 12:15 UTC schedule, the automerge rule above takes the minor, kansolabs.org deploys main on every push, and Daily's own release pull request merges and deploys production on the same schedule. Every 0.52.x release still flows. It lives here rather than in each repository because it scopes itself with matchRepositories, so no other repository is affected. Lift it per repository: remove a repository from matchRepositories when its Kanso adoption pull request lands, since a repository left listed is offered nothing past 0.52.x, and remove this rule when the list is empty.",
       "matchPackageNames": ["@kanso-labs/kanso-ui"],
