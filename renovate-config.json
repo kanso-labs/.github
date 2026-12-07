@@ -31,6 +31,7 @@
         "@seriousme/openapi-schema-validator",
         "@testing-library/**",
         "@vitest/**",
+        "acorn",
         "c8",
         "eslint",
         "eslint-plugin-**",
