@@ -59,6 +59,13 @@
       "semanticCommitType": "chore"
     },
     {
+      "description": "oxfmt, oxlint and eslint-plugin-oxlint come from the oxc project and usually release on the same day, so they are bumped in one pull request rather than two. Left alone, config:recommended's oxlint monorepo group took oxlint and eslint-plugin-oxlint and left oxfmt on its own, as kanso-labs/daily#1365 and #1366 were. separateMajorMinor is false because it otherwise beats a group: oxfmt is still 0.x and oxlint is 1.x, and a major of either one would leave it in a branch of its own beside the others' minors. 0.x minors are not the problem, since Renovate types 0.81.0 to 0.82.0 as minor for npm. The automerge rule above still decides each upgrade, and a branch automerges only when every upgrade in it does, so a group carrying a major waits for a person. All three are in the chore rule above, so the group stays chore. It names groupSlug so the branch is renovate/oxc whatever the name says. A repository's own rule lands after this one and wins, so a repository that restates an oxlint group would split oxfmt off again.",
+      "groupName": "oxlint and oxfmt",
+      "groupSlug": "oxc",
+      "matchPackageNames": ["eslint-plugin-oxlint", "oxfmt", "oxlint"],
+      "separateMajorMinor": false
+    },
+    {
       "automerge": true,
       "description": "Minors, patches and lock file maintenance automerge. Lock file maintenance is an update type of its own, which a rule for minors and patches does not reach, so it is named here rather than left to each repository's lockFileMaintenance block: until it was, the repositories that never restated automerge there left its pull request waiting for a person every day. A repository that needs a human on a particular package states a narrower rule in its own config, which lands after this one and therefore wins — actions does exactly that for rhysd/actionlint.",
       "matchUpdateTypes": ["lockFileMaintenance", "minor", "patch"]
