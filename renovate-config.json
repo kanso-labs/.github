@@ -103,6 +103,15 @@
       "description": "Holds @kanso-labs/kanso-ui below 0.66.0 in kanso-labs/design. 0.66.0 (kanso-labs/kanso-ui#2539) loads the library's own words a locale at a time, which changes how a site with no locale pinned gets them: a browser in any language but English now fetches its locale's words after hydration, as a chunk of their own. design.kansolabs.org renders only in English and pins no locale, so it should take 0.66.0 in a pull request of its own that also pins English with the library's <I18nProvider locale=\"en-US\">, rather than as a dependency bump. Without this rule nobody would see it first: kanso-ui's release pull request merges itself on its 12:15 UTC schedule, the automerge rule above takes the minor, and design's Deploy pages workflow prerenders the site and publishes it to GitHub Pages on every push to main. Every 0.65.x release still flows. It lives here, scoped with matchRepositories, so that it sits beside the other kanso-ui holds. It is lifted by design's own adoption pull request, which pins English and takes 0.66.0, and which removes this rule here in a pull request that names it.",
       "matchPackageNames": ["@kanso-labs/kanso-ui"],
       "matchRepositories": ["kanso-labs/design"]
+    },
+    {
+      "allowedVersions": "<0.36.0",
+      "description": "Holds @kanso-labs/daily-core below 0.36.0 in kanso-labs/daily and kanso-labs/react-native-daily. 0.36.0 (kanso-labs/daily-core#296) adds the notes module to daily-core's MODULES for Quick Notes (kanso-labs/daily-core#295 and #297), and neither app compiles against it as a dependency bump. In daily, newApiToken.modules now admits 'notes', so src/data/person/api-tokens.ts fails its typecheck until daily adds notes to its own MODULES, which is the Quick Notes plan's D1. In react-native-daily, accessOf in src/data/features.ts names every flag one by one, and the schema the app generates from daily-core's API document has no module-notes until daily-core's C2, so the app takes 0.36.0 only in the plan's R1, with C2 released as well. Without this rule the automerge rule above offers the minor to both apps, their CI fails, and rebaseWhen reruns that CI on the single self-hosted runner on every push to main, which in react-native-daily means a Gradle build and the Android emulator flows each time. Every 0.35.x release still flows. It lives here, scoped with matchRepositories, so that it sits beside the other holds. It is lifted per repository: each adoption pull request, D1 in daily and R1 in react-native-daily, removes its repository from matchRepositories in a pull request here that names it, and the last of them removes this rule.",
+      "matchPackageNames": ["@kanso-labs/daily-core"],
+      "matchRepositories": [
+        "kanso-labs/daily",
+        "kanso-labs/react-native-daily"
+      ]
     }
   ],
   "prConcurrentLimit": 0,
