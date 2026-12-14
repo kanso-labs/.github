@@ -32,6 +32,7 @@
         "@testing-library/**",
         "@vitest/**",
         "acorn",
+        "axe-core",
         "c8",
         "eslint",
         "eslint-plugin-**",
