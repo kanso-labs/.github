@@ -91,14 +91,14 @@
       ]
     },
     {
-      "allowedVersions": "<0.73.0",
-      "description": "Holds @kanso-labs/kanso-ui below 0.73.0 in kanso-labs/daily, just above the 0.72.1 that its latest adoption pull request, kanso-labs/daily#1554, pins. Every 0.72.x release still flows. It is lifted by being raised: Daily's next adoption pull request, with the owner's review of its screenshots, moves the ceiling to just above the version it adopts, in a pull request here that names it.",
+      "allowedVersions": "<0.74.0",
+      "description": "Holds @kanso-labs/kanso-ui below 0.74.0 in kanso-labs/daily, just above the 0.73.0 that its latest adoption pull request, kanso-labs/daily#1562, pins. Every 0.73.x release still flows. It is lifted by being raised: Daily's next adoption pull request, with the owner's review of its screenshots, moves the ceiling to just above the version it adopts, in a pull request here that names it.",
       "matchPackageNames": ["@kanso-labs/kanso-ui"],
       "matchRepositories": ["kanso-labs/daily"]
     },
     {
-      "allowedVersions": "<0.32.0",
-      "description": "Holds @kanso-labs/react-native-kanso-ui below 0.32.0 in kanso-labs/react-native-daily, just above the 0.31.0 that its latest adoption pull request, kanso-labs/react-native-daily#684, pins. Every 0.31.x release still flows. It is lifted by being raised: the app's next adoption pull request, with the owner's review of its screenshots, moves the ceiling to just above the version it adopts, in a pull request here that names it.",
+      "allowedVersions": "<0.33.0",
+      "description": "Holds @kanso-labs/react-native-kanso-ui below 0.33.0 in kanso-labs/react-native-daily, just above the 0.32.0 that its latest adoption pull request, kanso-labs/react-native-daily#688, pins. Every 0.32.x release still flows. It is lifted by being raised: the app's next adoption pull request, with the owner's review of its screenshots, moves the ceiling to just above the version it adopts, in a pull request here that names it.",
       "matchPackageNames": ["@kanso-labs/react-native-kanso-ui"],
       "matchRepositories": ["kanso-labs/react-native-daily"]
     }
